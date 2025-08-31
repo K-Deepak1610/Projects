@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Demon Slayer – The Nine Hashira</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.5em;
+      margin: 20px 0;
+      animation: slideTitle 2s ease-out forwards;
+    }
+    @keyframes slideTitle {
+  0% { transform: translateX(-100%); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+    .container {
+      width: 90%;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 15px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(0,255,255,0.5);
+      transform: translateY(50px);
+      opacity: 0;
+      animation: slideUp 1s forwards;
+    }
+
+    .card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 1.8em;
+      animation: slideIn 1s forwards;
+    }
+
+    .card p {
+      margin: 5px 0 0;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(100px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: #222;
+      padding: 20px;
+      border-radius: 15px;
+      width: 60%;
+      max-height: 80%;
+      overflow-y: auto;
+      box-shadow: 0 0 25px cyan;
+      position: relative;
+    }
+
+    .modal h2 {
+      margin-top: 0;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 24px;
+      cursor: pointer;
+      color: red;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Demon Slayer - The Nine Hashira</h1>
+  <div class="container">
+    <div class="card" onclick="openModal('water')">
+      <img src="giyu.jpg" alt="Giyu Tomioka">
+      <div>
+        <h2>Giyu Tomioka</h2>
+        <p>Calm and composed, fighting with Water Breathing.</p>
+        <p><b style="color: cyan;">WATER HASHIRA</b></p>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal('flame')">
+      <img src="kyojuro.jpg" alt="Kyojuro Rengoku">
+      <div>
+        <h2>Kyojuro Rengoku</h2>
+        <p>Passionate and full of energy, fighting with Flame Breathing.</p>
+        <p><b style="color: orange;">FLAME HASHIRA</b></p>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal('insect')">
+      <img src="shinobu.jpg" alt="Shinobu Kocho">
+      <div>
+        <h2>Shinobu Kocho</h2>
+        <p>Gentle but deadly, fighting with Insect Breathing.</p>
+        <p><b style="color: violet;">INSECT HASHIRA</b></p>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal('wind')">
+      <img src="sanemi.jpg" alt="Sanemi Shinazugawa">
+      <div>
+        <h2>Sanemi Shinazugawa</h2>
+        <p>Strong-willed, fighting with Wind Breathing.</p>
+        <p><b style="color: lightgreen;">WIND HASHIRA</b></p>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal('sound')">
+      <img src="Tengen.jpg" alt="Tengen Uzui">
+      <div>
+        <h2>Tengen Uzui</h2>
+        <p>Flashy and flamboyant, fighting with Sound Breathing.</p>
+        <p><b style="color: gold;">SOUND HASHIRA</b></p>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal('love')">
+      <img src="Mitsuri.jpg" alt="Mitsuri Kanroji">
+      <div>
+        <h2>Mitsuri Kanroji</h2>
+        <p>Bright and passionate, fighting with Love Breathing.</p>
+        <p><b style="color: pink;">LOVE HASHIRA</b></p>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal('stone')">
+      <img src="Gyomei.jpg" alt="Gyomei Himejima">
+      <div>
+        <h2>Gyomei Himejima</h2>
+        <p>Calm and powerful, fighting with Stone Breathing.</p>
+        <p><b style="color: gray;">STONE HASHIRA</b></p>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal('serpent')">
+      <img src="Obanai.png" alt="Obanai Iguro">
+      <div>
+        <h2>Obanai Iguro</h2>
+        <p>Stern and dutiful, fighting with Serpent Breathing.</p>
+        <p><b style="color: lime;">SERPENT HASHIRA</b></p>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal('mist')">
+      <img src="Muichiro.jpg" alt="Muichiro Tokito">
+      <div>
+        <h2>Muichiro Tokito</h2>
+        <p>A prodigy, fighting with Mist Breathing.</p>
+        <p><b style="color: lightblue;">MIST HASHIRA</b></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="breathingModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle"></h2>
+      <ul id="breathingList"></ul>
+    </div>
+  </div>
+
+  <script>
+    const breathingForms = {
+      water: {
+        title: "Water Breathing – Giyu Tomioka",
+        forms: [
+          "First Form: Water Surface Slash",
+          "Second Form: Water Wheel",
+          "Third Form: Flowing Dance",
+          "Fourth Form: Striking Tide",
+          "Fifth Form: Blessed Rain After the Drought",
+          "Sixth Form: Whirlpool",
+          "Seventh Form: Drop Ripple Thrust",
+          "Eighth Form: Waterfall Basin",
+          "Ninth Form: Splashing Water Flow, Turbulent",
+          "Tenth Form: Constant Flux",
+          "Eleventh Form: Dead Calm"
+        ]
+      },
+      flame: {
+        title: "Flame Breathing – Kyojuro Rengoku",
+        forms: [
+          "First Form: Unknowing Fire",
+          "Second Form: Rising Scorching Sun",
+          "Third Form: Blazing Universe",
+          "Fourth Form: Blooming Flame Undulation",
+          "Fifth Form: Flame Tiger",
+          "Ninth Form: Rengoku"
+        ]
+      },
+      insect: {
+        title: "Insect Breathing – Shinobu Kocho",
+        forms: [
+          "Butterfly Dance: Caprice",
+          "Dance of the Bee Sting: True Flutter",
+          "Dance of the Dragonfly: Compound Eye Hexagon",
+          "Dance of the Centipede: Hundred-Legged Zigzag"
+        ]
+      },
+      wind: {
+        title: "Wind Breathing – Sanemi Shinazugawa",
+        forms: [
+          "First Form: Dust Whirlwind Cutter",
+          "Second Form: Claws-Purifying Wind",
+          "Third Form: Clean Storm Wind Tree",
+          "Fourth Form: Rising Dust Storm",
+          "Fifth Form: Cold Mountain Wind",
+          "Sixth Form: Black Wind Mountain Mist",
+          "Seventh Form: Gale Sudden Gusts",
+          "Eighth Form: Primary Gale Slash"
+        ]
+      },
+      sound: {
+        title: "Sound Breathing – Tengen Uzui",
+        forms: [
+          "First Form: Roar",
+          "Fourth Form: Constant Resounding Slashes",
+          "Fifth Form: String Performance"
+        ]
+      },
+      love: {
+        title: "Love Breathing – Mitsuri Kanroji",
+        forms: [
+          "First Form: Shivers of First Love",
+          "Second Form: Love Pangs",
+          "Third Form: Cat-Legged Winds of Love",
+          "Fourth Form: Swaying Love, Wildclaw",
+          "Fifth Form: Twin-Love Fire",
+          "Sixth Form: Cat-Legged Winds of Love, Compound"
+        ]
+      },
+      stone: {
+        title: "Stone Breathing – Gyomei Himejima",
+        forms: [
+          "First Form: Serpentinite Bipolar",
+          "Second Form: Upper Smash",
+          "Third Form: Stone Skin",
+          "Fourth Form: Volcanic Rock, Rapid Conquest",
+          "Fifth Form: Arcs of Justice"
+        ]
+      },
+      serpent: {
+        title: "Serpent Breathing – Obanai Iguro",
+        forms: [
+          "First Form: Winding Serpent Slash",
+          "Second Form: Venom Fangs of the Narrow Head",
+          "Third Form: Coil Choke",
+          "Fourth Form: Twin-Headed Reptile",
+          "Fifth Form: Slithering Serpent",
+          "Sixth Form: Serpentinite Bipolar"
+        ]
+      },
+      mist: {
+        title: "Mist Breathing – Muichiro Tokito",
+        forms: [
+          "First Form: Low Clouds, Distant Haze",
+          "Second Form: Eight-Layered Mist",
+          "Third Form: Scattering Mist Splash",
+          "Fourth Form: Shifting Flow Slash",
+          "Fifth Form: Sea of Clouds and Haze",
+          "Sixth Form: Lunar Dispersing Mist",
+          "Seventh Form: Obscuring Clouds"
+        ]
+      }
+    };
+
+    function openModal(hashira) {
+      const modal = document.getElementById("breathingModal");
+      const title = document.getElementById("modalTitle");
+      const list = document.getElementById("breathingList");
+
+      title.textContent = breathingForms[hashira].title;
+      list.innerHTML = "";
+      breathingForms[hashira].forms.forEach(form => {
+        const li = document.createElement("li");
+        li.textContent = form;
+        list.appendChild(li);
+      });
+
+      modal.style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("breathingModal").style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById("breathingModal");
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+  </script>
+
+</body>
+</html>
